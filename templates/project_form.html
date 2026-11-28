@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{{ 'Edit' if edit else 'Create' }} project{% endblock %}
+{% block content %}<h1 class="ptitle">{{ 'Edit project' if edit else 'Create project' }}</h1>
+<form method="post" class="panel" novalidate><div class="row g-3">
+<div class="col-12"><label class="form-label">Title</label><input class="form-control" name="title" value="{{ p.title }}" required></div>
+<div class="col-12"><label class="form-label">Description</label><textarea class="form-control" name="description" rows="4">{{ p.description }}</textarea></div>
+<div class="col-md-3"><label class="form-label">Deadline</label><input class="form-control" type="date" name="deadline" value="{{ p.deadline }}" min="{{ today }}" required></div>
+<div class="col-md-3"><label class="form-label">Priority</label><select class="form-select" name="priority">{% for o in priorities %}<option {{ 'selected' if o == p.priority }}>{{ o }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><label class="form-label">Status</label><select class="form-select" name="status">{% for o in statuses %}<option {{ 'selected' if o == p.status }}>{{ o }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><label class="form-label">Progress (<span id="pv">{{ p.progress }}</span>%)</label><input class="form-range" type="range" name="progress" min="0" max="100" value="{{ p.progress }}" id="prog"></div>
+<div class="col-md-8"><label class="form-label">GitHub repository (optional)</label><input class="form-control" name="repo_url" placeholder="https://github.com/owner/repo" value="{{ p.repo_url }}"></div>
+<div class="col-md-4"><label class="form-label">Branch</label><input class="form-control" name="branch" value="{{ p.branch }}"></div></div>
+<div class="mt-4 d-flex gap-2"><button class="btn btn-brand">{{ 'Save changes' if edit else 'Create project' }}</button>
+<a class="btn btn-outline-brand" href="{{ url_for('project_detail', pid=pid) if edit else url_for('projects') }}">Cancel</a></div></form>{% endblock %}

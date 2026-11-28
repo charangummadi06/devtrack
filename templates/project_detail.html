@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% from "macros.html" import badge, feed with context %}{% block title %}{{ p.title }}{% endblock %}
+{% block content %}<div class="d-flex flex-wrap gap-2 align-items-start mb-3"><div><h1 class="ptitle mb-1">{{ p.title }}</h1>
+{{ badge(p.status) }} <span class="pr-{{ p.priority|lower }} ms-2"><i class="bi bi-flag-fill"></i> {{ p.priority }} priority</span></div>
+<div class="ms-auto d-flex gap-2"><a class="btn btn-outline-brand" href="{{ url_for('project_edit', pid=p.id) }}"><i class="bi bi-pencil"></i> Edit</a>
+<form method="post" action="{{ url_for('project_delete', pid=p.id) }}" data-confirm="Delete this project permanently?"><button class="btn btn-outline-danger"><i class="bi bi-trash"></i> Delete</button></form></div></div>
+<div class="row g-4"><div class="col-lg-8">
+<div class="panel mb-4"><h2 class="sec">About</h2><p>{{ p.description or 'No description added.' }}</p>
+<div class="bar mb-2"><i data-w="{{ p.progress }}"></i></div>
+<div class="meta"><span>{{ p.progress }}% complete</span><span><i class="bi bi-calendar-event"></i> Due {{ p.deadline }}</span><span>Created {{ p.created_at[:10] }}</span></div>
+<form method="post" action="{{ url_for('project_status', pid=p.id) }}" class="d-flex gap-2 align-items-center mt-3"><label class="muted">Update status</label>
+<select class="form-select w-auto" name="status" data-autosubmit>{% for s in statuses %}<option {{ 'selected' if s == p.status }}>{{ s }}</option>{% endfor %}</select></form></div>
+<div class="panel mb-4"><h2 class="sec">Team ({{ mem|length }})</h2>
+{% for m in mem %}<div class="row-item"><span class="avatar">{{ m.name[0] }}</span><div class="me-auto"><strong>{{ m.name }}</strong><small>{{ m.role }} · {{ m.email }}</small></div>
+<form method="post" action="{{ url_for('project_member_remove', pid=p.id, mid=m.id) }}" data-confirm="Remove {{ m.name }} from this project?"><button class="btn btn-sm btn-outline-danger">Remove</button></form></div>
+{% else %}<p class="muted">No members assigned yet.</p>{% endfor %}
+{% if avail %}<form method="post" action="{{ url_for('project_member_add', pid=p.id) }}" class="d-flex gap-2 mt-3"><select class="form-select" name="member_id">{% for m in avail %}<option value="{{ m.id }}">{{ m.name }} — {{ m.role }}</option>{% endfor %}</select><button class="btn btn-brand">Assign</button></form>
+{% else %}<p class="muted mt-3 mb-0">Everyone on your team is assigned. <a href="{{ url_for('team') }}">Add more members</a></p>{% endif %}</div></div>
+<div class="col-lg-4"><div class="panel mb-4"><h2 class="sec">Repository</h2>
+{% if p.repo_url %}<p class="mb-1"><i class="bi bi-github"></i> <strong>{{ repo_name(p.repo_url) }}</strong></p><p class="muted"><i class="bi bi-diagram-2"></i> Branch: {{ p.branch }}</p>
+<a class="btn btn-brand w-100 mb-3" href="{{ p.repo_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open repository</a>{% endif %}
+<form method="post" action="{{ url_for('project_repo', pid=p.id) }}"><input class="form-control mb-2" name="repo_url" placeholder="https://github.com/owner/repo" value="{{ p.repo_url }}"><input class="form-control mb-2" name="branch" value="{{ p.branch }}"><button class="btn btn-outline-brand w-100">Save repository</button></form></div>
+<div class="panel"><h2 class="sec">Project activity</h2>{{ feed(acts) }}</div></div></div>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Team Members{% endblock %}
+{% block content %}<h1 class="ptitle">Team Members</h1>
+<form method="post" class="panel mb-4"><div class="row g-2 align-items-end"><div class="col-md-3"><label class="form-label">Name</label><input class="form-control" name="name" required></div>
+<div class="col-md-4"><label class="form-label">Email</label><input class="form-control" type="email" name="email" required></div>
+<div class="col-md-3"><label class="form-label">Role</label><select class="form-select" name="role">{% for r in ['Developer','Frontend Developer','Backend Developer','UI/UX Designer','DevOps Engineer','QA Tester','Project Lead'] %}<option>{{ r }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><button class="btn btn-brand w-100"><i class="bi bi-person-plus"></i> Add member</button></div></div></form>
+<div class="row g-3">{% for m in members %}<div class="col-md-6 col-xl-4"><div class="panel h-100"><div class="row-item border-0 p-0 mb-3"><span class="avatar lg">{{ m.name[0] }}</span>
+<div class="me-auto"><strong>{{ m.name }}</strong><small>{{ m.role }}</small><small>{{ m.email }}</small></div>
+<form method="post" action="{{ url_for('team_delete', mid=m.id) }}" data-confirm="Remove {{ m.name }} from your team?"><button class="btn btn-sm btn-outline-danger" title="Remove"><i class="bi bi-trash"></i></button></form></div>
+<small class="muted">Assigned projects</small><div class="mt-1">{% for id, t in m.projs %}<a class="chip" href="{{ url_for('project_detail', pid=id) }}">{{ t }}</a>{% else %}<span class="muted">Not assigned yet</span>{% endfor %}</div></div></div>
+{% else %}<div class="empty"><i class="bi bi-people"></i><h3>No team members yet</h3><p>Add your first teammate above.</p></div>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "macros.html" import card with context %}{% block title %}My Projects{% endblock %}
+{% block content %}<div class="d-flex flex-wrap gap-2 align-items-center mb-3"><h1 class="ptitle mb-0">My Projects</h1>
+<form class="ms-auto d-flex gap-2" method="get"><input class="form-control" name="q" placeholder="Search projects" value="{{ q }}">
+<select class="form-select" name="status" data-autosubmit><option value="">All statuses</option>{% for s in statuses %}<option {{ 'selected' if s == st }}>{{ s }}</option>{% endfor %}</select>
+<button class="btn btn-outline-brand"><i class="bi bi-search"></i></button></form></div>
+<div class="row g-3">{% for p in projects %}<div class="col-md-6 col-xl-4">{{ card(p) }}</div>
+{% else %}<div class="empty"><i class="bi bi-search"></i><h3>No projects found</h3><p>Try another filter or create a new project.</p><a class="btn btn-brand" href="{{ url_for('project_new') }}">Create project</a></div>{% endfor %}</div>{% endblock %}

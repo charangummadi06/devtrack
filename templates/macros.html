@@ -1,0 +1,13 @@
+{% macro badge(v) %}<span class="pill s-{{ v|replace(' ','')|lower }}">{{ v }}</span>{% endmacro %}
+{% macro card(p) %}
+<a class="pcard" href="{{ url_for('project_detail', pid=p.id) }}">
+  <div class="d-flex justify-content-between align-items-start mb-2"><h3>{{ p.title }}</h3>{{ badge(p.status) }}</div>
+  <p>{{ p.description[:90] }}{{ '…' if p.description|length > 90 }}</p>
+  <div class="bar"><i data-w="{{ p.progress }}"></i></div>
+  <div class="meta"><span>{{ p.progress }}% done</span><span class="pr-{{ p.priority|lower }}"><i class="bi bi-flag-fill"></i> {{ p.priority }}</span>
+  <span><i class="bi bi-calendar-event"></i> {{ p.deadline }}</span><span><i class="bi bi-people"></i> {{ p.member_count }}</span></div>
+</a>{% endmacro %}
+{% macro feed(acts) %}{% for a in acts %}
+<div class="feed"><span class="ficon k-{{ a.kind }}"><i class="bi bi-{{ kind_icon.get(a.kind, 'dot') }}"></i></span>
+<div><div>{{ a.message }}</div><small class="muted">{{ a.created_at[:16] }}</small></div></div>
+{% else %}<p class="muted">No activity yet.</p>{% endfor %}{% endmacro %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "macros.html" import badge with context %}{% block title %}Repositories{% endblock %}
+{% block content %}<h1 class="ptitle">GitHub Repositories</h1><div class="panel p-0 table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>Project</th><th>Repository</th><th>Branch</th><th>Status</th><th class="text-end">Actions</th></tr></thead><tbody>
+{% for p in projects %}<tr><td><a href="{{ url_for('project_detail', pid=p.id) }}"><strong>{{ p.title }}</strong></a></td>
+<td>{% if p.repo_url %}<i class="bi bi-github"></i> {{ repo_name(p.repo_url) }}{% else %}<span class="muted">Not linked</span>{% endif %}</td>
+<td>{% if p.repo_url %}<span class="chip">{{ p.branch }}</span>{% else %}—{% endif %}</td><td>{{ badge(p.status) }}</td>
+<td class="text-end">{% if p.repo_url %}<a class="btn btn-sm btn-brand" href="{{ p.repo_url }}" target="_blank" rel="noopener">Open</a>{% endif %}
+<button class="btn btn-sm btn-outline-brand" data-bs-toggle="collapse" data-bs-target="#r{{ p.id }}">{{ 'Edit' if p.repo_url else 'Add' }}</button></td></tr>
+<tr class="collapse" id="r{{ p.id }}"><td colspan="5"><form method="post" action="{{ url_for('project_repo', pid=p.id) }}" class="d-flex flex-wrap gap-2">
+<input type="hidden" name="next" value="{{ url_for('repos') }}"><input class="form-control w-auto flex-grow-1" name="repo_url" placeholder="https://github.com/owner/repo" value="{{ p.repo_url }}">
+<input class="form-control w-auto" name="branch" value="{{ p.branch }}"><button class="btn btn-brand">Save</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="muted p-4">Create a project to link a repository.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

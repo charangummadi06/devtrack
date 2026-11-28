@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "macros.html" import card with context %}{% block title %}My Profile{% endblock %}
+{% block content %}<h1 class="ptitle">My Profile</h1><div class="row g-4"><div class="col-lg-4"><div class="panel text-center"><span class="avatar xl">{{ user.name[0] }}</span>
+<h2 class="mt-3 mb-0 fs-5">{{ user.name }}</h2><p class="muted">{{ user.email }}</p><small class="muted">Member since {{ user.created_at[:10] }}</small></div></div>
+<div class="col-lg-8"><form method="post" class="panel"><h2 class="sec">Profile details</h2><label class="form-label">Full name</label><input class="form-control mb-3" name="name" value="{{ user.name }}" required>
+<label class="form-label">Email</label><input class="form-control mb-3" value="{{ user.email }}" disabled><label class="form-label">About you</label>
+<textarea class="form-control mb-3" name="bio" rows="3" maxlength="300">{{ user.bio }}</textarea><button class="btn btn-brand">Save profile</button></form></div></div>
+<h2 class="sec mt-4">Created projects ({{ created|length }})</h2><div class="row g-3">{% for p in created %}<div class="col-md-6 col-xl-4">{{ card(p) }}</div>{% else %}<p class="muted">You haven't created any projects.</p>{% endfor %}</div>
+<h2 class="sec mt-4">Joined projects ({{ joined|length }})</h2><div class="row g-3">{% for p in joined %}<div class="col-md-6 col-xl-4"><div class="pcard"><h3>{{ p.title }}</h3><p>Owned by {{ p.owner }}</p></div></div>{% else %}<p class="muted">Projects where a teammate adds your email will appear here.</p>{% endfor %}</div>{% endblock %}

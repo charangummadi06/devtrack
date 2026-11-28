@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "macros.html" import card, feed with context %}{% block title %}Dashboard{% endblock %}
+{% block content %}<h1 class="ptitle">Dashboard</h1>
+<div class="row g-3 mb-4">
+{% for label, val, icon in [('Total projects', stats.total, 'folder2-open'), ('Active projects', stats.active, 'lightning-charge'), ('Completed', stats.done, 'check2-circle'), ('Team members', stats.members, 'people')] %}
+<div class="col-6 col-xl-3"><div class="stat"><i class="bi bi-{{ icon }}"></i><div><b>{{ val }}</b><span>{{ label }}</span></div></div></div>{% endfor %}</div>
+<div class="row g-4"><div class="col-xl-8"><h2 class="sec">Project progress</h2>
+{% for p in projects %}{{ card(p) }}{% else %}<div class="empty"><i class="bi bi-folder-plus"></i><h3>No projects yet</h3><a class="btn btn-brand" href="{{ url_for('project_new') }}">Create your first project</a></div>{% endfor %}</div>
+<div class="col-xl-4"><h2 class="sec">Recent activity</h2><div class="panel">{{ feed(acts) }}<a href="{{ url_for('activity') }}">View all activity</a></div></div></div>{% endblock %}

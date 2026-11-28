@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% from "macros.html" import feed with context %}{% block title %}Activity History{% endblock %}
+{% block content %}<h1 class="ptitle">Activity History</h1><div class="panel">{{ feed(acts) }}</div>{% endblock %}
