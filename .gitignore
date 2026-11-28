@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 devtrack.db
 .vscode/
+.pytest_cache/
