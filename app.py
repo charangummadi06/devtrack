@@ -1,4 +1,4 @@
-import re
+import os, re
 from datetime import date
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash, abort
@@ -6,7 +6,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import database as db
 
 app = Flask(__name__)
-app.secret_key = "devtrack-dev-secret-change-me"
+app.secret_key = os.environ.get("SECRET_KEY", "devtrack-dev-secret-change-me")
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 REPO_RE = re.compile(r"^https://github\.com/([\w.-]+/[\w.-]+)$")
 STATUSES = ["Planning", "Active", "On Hold", "Completed"]
